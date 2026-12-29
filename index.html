@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>ক্লাস ৬ সহকারী</title>
 <meta name="claude:search" content="ক্লাস ৬ ইংরেজি ১ম ও ২য় পত্র পড়ানোর সহকারী অ্যাপ। ১ম পত্রে নিজে পাঠ যোগ করা যায়, ২য় পত্রে গ্রামার টপিক ও কুইজ আছে। A Class 6 English teaching assistant.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -77,6 +80,7 @@ function quiz(k,i,score){const qs=T[k][5];
   note.textContent=ok?'সঠিক হয়েছে!':'সঠিক উত্তর: '+right;next.hidden=false})));
  show(el('p',T[k][0]+' · প্রশ্ন '+bn(i+1)+'/'+bn(qs.length)),el('p',q,'q'),list,note,next,el('button','পড়ায় ফিরে যান','main',()=>topic(k)))}
 home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
