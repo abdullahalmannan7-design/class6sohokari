@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>ক্লাস ৬ সহকারী</title>
+<meta name="claude:search" content="ক্লাস ৬ ইংরেজি ১ম ও ২য় পত্র পড়ানোর সহকারী অ্যাপ। ১ম পত্রে নিজে পাঠ যোগ করা যায়, ২য় পত্রে গ্রামার টপিক ও কুইজ আছে। A Class 6 English teaching assistant.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap">
+<style>
+/* layout: one phone-width column, ruled-notebook header, big tap targets */
+:root{--bg:#f3f7f5;--card:#fff;--ink:#14322b;--mute:#587069;--line:#cbded6;--accent:#0f766e;--on:#fff;--ok:#dcf3e2;--okline:#2f8f4e;--no:#fbe3e0;--noline:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1917;--card:#162522;--ink:#e3f0eb;--mute:#9ab3ab;--line:#2c433d;--accent:#4fc3b4;--on:#06201c;--ok:#173d26;--okline:#5ecb82;--no:#45201d;--noline:#f08377;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1917;--card:#162522;--ink:#e3f0eb;--mute:#9ab3ab;--line:#2c433d;--accent:#4fc3b4;--on:#06201c;--ok:#173d26;--okline:#5ecb82;--no:#45201d;--noline:#f08377;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Hind Siliguri',sans-serif}
+main{max-width:480px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+h1{font-size:2rem;border-bottom:3px double var(--accent)}
+h2{font-size:1.25rem;margin-top:20px}
+p{margin:0 0 12px;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:grid;gap:10px}
+button{font:600 1.05rem 'Hind Siliguri',sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px 8px;cursor:pointer;min-width:0}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"],button.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button.main{width:100%;margin-top:20px}
+.opt{text-align:left;padding-inline:14px}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opt.ok{background:var(--ok);border-color:var(--okline)}
+.opt.no{background:var(--no);border-color:var(--noline)}
+.q{font-size:1.3rem;font-weight:600;color:var(--ink)}
+progress{width:100%;height:8px;accent-color:var(--accent)}
+.score{font:800 3.5rem 'Baloo Da 2',sans-serif;color:var(--accent);margin:0}
+.lesson{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.lesson h2{margin-top:0}.lesson p,.lesson li{color:var(--ink)}.lesson ul{margin:0;padding-left:20px}
+.topic{text-align:left;padding:12px 14px}.topic small{display:block;font-weight:400;color:var(--mute)}
+body.big{font-size:21px}body.big button{font-size:1.25rem}
+input,textarea{box-sizing:border-box;width:100%;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T=[["Noun", "বিশেষ্য", "কোনো ব্যক্তি, বস্তু, স্থান বা গুণের নামকে Noun বলে।", ["Rahim is a boy. (Rahim, boy)", "Dhaka is a big city. (Dhaka, city)", "Honesty is a virtue. (Honesty, virtue)"], "প্রত্যেকে ক্লাসরুমের ৫টি জিনিসের নাম ইংরেজিতে বলবে।", [["Which one is a noun?", "table", "run", "slowly", "nice"], ["The noun in 'The cat sleeps.' is:", "cat", "sleeps", "The", "No noun"], ["Which is a place?", "school", "teacher", "pen", "kindness"]]], ["Pronoun", "সর্বনাম", "Noun-এর পরিবর্তে যে শব্দ বসে তাকে Pronoun বলে। যেমন: I, we, you, he, she, it, they।", ["Mina is a girl. She reads well.", "The boys are here. They are happy.", "I have a dog. It is brown."], "একজন নিজের বন্ধুর সম্পর্কে ৩টি বাক্য বলবে, he বা she ব্যবহার করে।", [["Karim is ill. ___ is in bed.", "He", "She", "It", "They"], ["Which is a pronoun?", "they", "book", "jump", "red"], ["Mita and I are friends. ___ play together.", "We", "They", "She", "He"]]], ["Verb", "ক্রিয়া", "যে শব্দ দিয়ে কোনো কাজ করা, হওয়া বা থাকা বোঝায় তাকে Verb বলে।", ["Birds fly.", "I eat rice.", "She is a student."], "একজন অভিনয় করে কাজ দেখাবে, অন্যরা ইংরেজি verb-টি বলবে।", [["Which one is a verb?", "write", "pencil", "green", "softly"], ["The verb in 'Fish swim.' is:", "swim", "Fish", "Both words", "No verb"], ["The sun ___ in the east.", "rises", "east", "bright", "morning"]]], ["Adjective", "বিশেষণ", "যে শব্দ Noun বা Pronoun-এর দোষ, গুণ, সংখ্যা বা অবস্থা বোঝায় তাকে Adjective বলে।", ["a red rose", "five mangoes", "He is tall."], "একটি বস্তু দেখিয়ে বাচ্চাদের তিনটি adjective বলতে বলুন।", [["Which is an adjective?", "small", "sing", "boy", "quickly"], ["The adjective in 'a new bag' is:", "new", "a", "bag", "No adjective"], ["An elephant is a ___ animal.", "big", "bigness", "bigly", "bigger than"]]], ["Article", "a, an, the", "ব্যঞ্জন ধ্বনির আগে a, স্বর ধ্বনির আগে an বসে। নির্দিষ্ট কিছু বোঝাতে the বসে।", ["a book, a university", "an egg, an hour", "The moon is bright."], "বোর্ডে ১০টি শব্দ লিখুন, বাচ্চারা a বা an বসাবে।", [["This is ___ orange.", "an", "a", "the two", "many"], ["He is ___ honest man.", "an", "a", "many", "some"], ["___ sun sets in the west.", "The", "A", "An", "Some"]]], ["Number", "একবচন ও বহুবচন", "একটি বোঝালে Singular, একের বেশি বোঝালে Plural। সাধারণত শেষে s বা es যোগ হয়, কিছু শব্দ বদলে যায়।", ["pen → pens", "box → boxes", "man → men, child → children"], "আপনি singular বলবেন, বাচ্চারা একসাথে plural বলবে।", [["Plural of 'bus' is:", "buses", "bus's", "busies", "busen"], ["Plural of 'man' is:", "men", "mans", "mens", "manes"], ["Plural of 'baby' is:", "babies", "babys", "babyes", "babie"]]], ["Present Tense", "বর্তমান কাল", "অভ্যাস বা চিরসত্যে Present Simple হয়। He, she, it বা একজনের নামের পরে verb-এ s/es যোগ হয়। এখন চলছে এমন কাজে am/is/are + verb+ing।", ["I play football.", "She plays football.", "They are reading now."], "প্রত্যেকে নিজের সকালের ৩টি অভ্যাস বলবে।", [["He ___ milk every day.", "drinks", "drink", "drinking", "are drinking"], ["Look! The baby ___.", "is crying", "cry", "are crying", "crying"], ["We ___ to school.", "walk", "walks", "walking", "is walking"]]], ["Past and Future", "অতীত ও ভবিষ্যৎ কাল", "শেষ হয়ে যাওয়া কাজে verb-এর past form বসে। ভবিষ্যতের কাজে will + মূল verb।", ["I visited my village.", "She went home.", "We will play tomorrow."], "বাচ্চারা গতকাল কী করেছে ও কাল কী করবে, একটি করে বাক্য বলবে।", [["Yesterday I ___ a bird.", "saw", "see", "will see", "seeing"], ["Tomorrow she ___ Dhaka.", "will visit", "visited", "visiting", "will visited"], ["Past form of 'go' is:", "went", "goed", "gone to", "going"]]], ["Preposition", "পদান্বয়ী অব্যয়", "যে শব্দ Noun বা Pronoun-এর সাথে বাক্যের অন্য অংশের সম্পর্ক দেখায়।", ["The book is on the table.", "The cat is under the chair.", "He is in the room."], "একটি কলম বিভিন্ন জায়গায় রেখে জিজ্ঞেস করুন: Where is the pen?", [["The fan is hanging ___ our heads.", "above", "under", "in", "into"], ["Fish live ___ water.", "in", "on", "at", "of"], ["School starts ___ 10 o'clock.", "at", "in", "on", "of"]]], ["My School", "ছোট অনুচ্ছেদ লেখা", "প্রথমে নাম ও অবস্থান, তারপর বর্ণনা, শেষে নিজের অনুভূতি লিখতে হয়।", ["My school is in our village. It has a big playground.", "Our teachers are kind. They teach us with care.", "I love my school very much."], "নমুনা দেখে প্রত্যেকে নিজের স্কুল নিয়ে ৫টি বাক্য লিখবে।", [["Which sentence is correct?", "My school is big.", "My school are big.", "My school big is.", "My school am big."], ["Our teachers ___ kind.", "are", "is", "am", "be"], ["A paragraph should talk about:", "one topic", "many unrelated topics", "no topic", "only names"]]]];
+const app=document.getElementById('app'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const el=(tag,txt,c,f)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(c)n.className=c;if(f)n.onclick=f;return n};
+const box=(c,kids,tag='div')=>{const d=el(tag,null,c);d.append(...kids);return d};
+const show=(...n)=>{app.replaceChildren(...n);scrollTo(0,0)};
+const card=(h,c)=>box('lesson',[el('h2',h),c]);
+let L=[],saved=true;try{L=JSON.parse(localStorage.getItem('p1')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('p1',JSON.stringify(L));saved=true}catch(e){saved=false}};
+function home(){show(el('h1','ক্লাস ৬ সহকারী'),el('p','ইংরেজি পড়ানোর সঙ্গী'),
+ box('col',[el('button','ইংরেজি ১ম পত্র','main',first),el('button','ইংরেজি ২য় পত্র','main',second)]))}
+function first(){show(el('h1','১ম পত্র'),el('p',L.length?'পাঠ বেছে নিন':'এখনো কোনো পাঠ নেই। বইয়ের সূচিপত্র দেখে পাঠ যোগ করুন।'),
+ ...(saved?[]:[el('p','এই ডিভাইসে সংরক্ষণ করা যায়নি।')]),
+ box('col',L.map((x,k)=>el('button',bn(k+1)+'. '+x.t,'topic',()=>lesson(k)))),
+ el('button','+ নতুন পাঠ যোগ করুন','main',()=>edit(-1)),el('button','ফিরে যান','main',home))}
+function lesson(k){const x=L[k];show(el('h1',x.t),card('পড়ানোর নোট',el('p',x.n||'নোট লেখা হয়নি।','note')),
+ box('col',[el('button','সম্পাদনা করুন','',()=>edit(k)),el('button','সব পাঠ','',first)]))}
+function edit(k){const t=el('input'),n=el('textarea');t.id='t';n.id='n';n.rows=8;t.placeholder='পাঠের নাম';n.placeholder='নতুন শব্দ, প্রশ্ন, বাড়ির কাজ';
+ if(k>=0){t.value=L[k].t;n.value=L[k].n}
+ show(el('h1',k<0?'নতুন পাঠ':'পাঠ সম্পাদনা'),t,n,el('button','সংরক্ষণ করুন','main',()=>{if(!t.value.trim()){t.focus();return}
+  const v={t:t.value.trim(),n:n.value};if(k<0)L.push(v);else L[k]=v;save();first()}),el('button','বাতিল','main',first))}
+function second(){show(el('h1','২য় পত্র'),el('p','গ্রামার ও লেখা'),
+ box('col',T.map((x,k)=>{const b=el('button',bn(k+1)+'. '+x[0],'topic',()=>topic(k));b.append(el('small',x[1]));return b})),el('button','ফিরে যান','main',home))}
+function topic(k){const [name,bangla,exp,ex,act]=T[k];show(el('h1',name),el('p',bangla),card('সহজ ব্যাখ্যা',el('p',exp)),
+ card('উদাহরণ',box('',ex.map(e=>el('li',e)),'ul')),card('ক্লাসের কাজ',el('p',act)),
+ el('button','কুইজ শুরু করুন','main',()=>quiz(k,0,0)),el('button','সব টপিক','main',second))}
+function quiz(k,i,score){const qs=T[k][5];
+ if(i>=qs.length){show(el('h1','ফলাফল'),el('p',bn(score)+'/'+bn(qs.length),'score'),el('button','আবার কুইজ','main',()=>quiz(k,0,0)),el('button','সব টপিক','main',second));return}
+ const [q,right,...rest]=qs[i],note=el('p',''),next=el('button','পরের ধাপ','main',()=>quiz(k,i+1,score));next.hidden=true;
+ const list=box('col',[right,...rest].sort(()=>Math.random()-.5).map(o=>el('button',o,'opt',ev=>{const ok=o===right;if(ok)score++;
+  [...list.children].forEach(b=>{b.disabled=true;if(b.textContent===right)b.classList.add('ok')});if(!ok)ev.target.classList.add('no');
+  note.textContent=ok?'সঠিক হয়েছে!':'সঠিক উত্তর: '+right;next.hidden=false})));
+ show(el('p',T[k][0]+' · প্রশ্ন '+bn(i+1)+'/'+bn(qs.length)),el('p',q,'q'),list,note,next,el('button','পড়ায় ফিরে যান','main',()=>topic(k)))}
+home();
+</script>
+</body>
+</html>
