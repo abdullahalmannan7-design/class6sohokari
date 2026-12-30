@@ -6,7 +6,7 @@
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f766e">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon2-192.png">
 <title>ক্লাস ৬ সহকারী</title>
 <meta name="claude:search" content="ক্লাস ৬ ইংরেজি ১ম ও ২য় পত্র পড়ানোর সহকারী অ্যাপ। ১ম পত্রে নিজে পাঠ যোগ করা যায়, ২য় পত্রে গ্রামার টপিক ও কুইজ আছে। A Class 6 English teaching assistant.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -42,10 +42,18 @@ progress{width:100%;height:8px;accent-color:var(--accent)}
 body.big{font-size:21px}body.big button{font-size:1.25rem}
 input,textarea{box-sizing:border-box;width:100%;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
 .note{white-space:pre-wrap;overflow-wrap:anywhere}
+main{padding-bottom:96px}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border:0;border-radius:0;padding:6px 2px}nav span{display:block}nav small{display:block;font-size:.75rem}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:12px}.hero img{width:72px;height:72px;border-radius:50%}.hero h1{font-size:1.6rem}.hero p{margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:16px 8px}.tile span{display:block;font-size:2rem}.tile small{display:block;font-size:.95rem}
+.noterow{display:grid;grid-template-columns:1fr auto;gap:8px}label{display:block}
+.call{display:block;text-align:center;padding:12px;border:2px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<nav id="nav"></nav>
 <script>
 const T=[["Noun", "বিশেষ্য", "কোনো ব্যক্তি, বস্তু, স্থান বা গুণের নামকে Noun বলে।", ["Rahim is a boy. (Rahim, boy)", "Dhaka is a big city. (Dhaka, city)", "Honesty is a virtue. (Honesty, virtue)"], "প্রত্যেকে ক্লাসরুমের ৫টি জিনিসের নাম ইংরেজিতে বলবে।", [["Which one is a noun?", "table", "run", "slowly", "nice"], ["The noun in 'The cat sleeps.' is:", "cat", "sleeps", "The", "No noun"], ["Which is a place?", "school", "teacher", "pen", "kindness"]]], ["Pronoun", "সর্বনাম", "Noun-এর পরিবর্তে যে শব্দ বসে তাকে Pronoun বলে। যেমন: I, we, you, he, she, it, they।", ["Mina is a girl. She reads well.", "The boys are here. They are happy.", "I have a dog. It is brown."], "একজন নিজের বন্ধুর সম্পর্কে ৩টি বাক্য বলবে, he বা she ব্যবহার করে।", [["Karim is ill. ___ is in bed.", "He", "She", "It", "They"], ["Which is a pronoun?", "they", "book", "jump", "red"], ["Mita and I are friends. ___ play together.", "We", "They", "She", "He"]]], ["Verb", "ক্রিয়া", "যে শব্দ দিয়ে কোনো কাজ করা, হওয়া বা থাকা বোঝায় তাকে Verb বলে।", ["Birds fly.", "I eat rice.", "She is a student."], "একজন অভিনয় করে কাজ দেখাবে, অন্যরা ইংরেজি verb-টি বলবে।", [["Which one is a verb?", "write", "pencil", "green", "softly"], ["The verb in 'Fish swim.' is:", "swim", "Fish", "Both words", "No verb"], ["The sun ___ in the east.", "rises", "east", "bright", "morning"]]], ["Adjective", "বিশেষণ", "যে শব্দ Noun বা Pronoun-এর দোষ, গুণ, সংখ্যা বা অবস্থা বোঝায় তাকে Adjective বলে।", ["a red rose", "five mangoes", "He is tall."], "একটি বস্তু দেখিয়ে বাচ্চাদের তিনটি adjective বলতে বলুন।", [["Which is an adjective?", "small", "sing", "boy", "quickly"], ["The adjective in 'a new bag' is:", "new", "a", "bag", "No adjective"], ["An elephant is a ___ animal.", "big", "bigness", "bigly", "bigger than"]]], ["Article", "a, an, the", "ব্যঞ্জন ধ্বনির আগে a, স্বর ধ্বনির আগে an বসে। নির্দিষ্ট কিছু বোঝাতে the বসে।", ["a book, a university", "an egg, an hour", "The moon is bright."], "বোর্ডে ১০টি শব্দ লিখুন, বাচ্চারা a বা an বসাবে।", [["This is ___ orange.", "an", "a", "the two", "many"], ["He is ___ honest man.", "an", "a", "many", "some"], ["___ sun sets in the west.", "The", "A", "An", "Some"]]], ["Number", "একবচন ও বহুবচন", "একটি বোঝালে Singular, একের বেশি বোঝালে Plural। সাধারণত শেষে s বা es যোগ হয়, কিছু শব্দ বদলে যায়।", ["pen → pens", "box → boxes", "man → men, child → children"], "আপনি singular বলবেন, বাচ্চারা একসাথে plural বলবে।", [["Plural of 'bus' is:", "buses", "bus's", "busies", "busen"], ["Plural of 'man' is:", "men", "mans", "mens", "manes"], ["Plural of 'baby' is:", "babies", "babys", "babyes", "babie"]]], ["Present Tense", "বর্তমান কাল", "অভ্যাস বা চিরসত্যে Present Simple হয়। He, she, it বা একজনের নামের পরে verb-এ s/es যোগ হয়। এখন চলছে এমন কাজে am/is/are + verb+ing।", ["I play football.", "She plays football.", "They are reading now."], "প্রত্যেকে নিজের সকালের ৩টি অভ্যাস বলবে।", [["He ___ milk every day.", "drinks", "drink", "drinking", "are drinking"], ["Look! The baby ___.", "is crying", "cry", "are crying", "crying"], ["We ___ to school.", "walk", "walks", "walking", "is walking"]]], ["Past and Future", "অতীত ও ভবিষ্যৎ কাল", "শেষ হয়ে যাওয়া কাজে verb-এর past form বসে। ভবিষ্যতের কাজে will + মূল verb।", ["I visited my village.", "She went home.", "We will play tomorrow."], "বাচ্চারা গতকাল কী করেছে ও কাল কী করবে, একটি করে বাক্য বলবে।", [["Yesterday I ___ a bird.", "saw", "see", "will see", "seeing"], ["Tomorrow she ___ Dhaka.", "will visit", "visited", "visiting", "will visited"], ["Past form of 'go' is:", "went", "goed", "gone to", "going"]]], ["Preposition", "পদান্বয়ী অব্যয়", "যে শব্দ Noun বা Pronoun-এর সাথে বাক্যের অন্য অংশের সম্পর্ক দেখায়।", ["The book is on the table.", "The cat is under the chair.", "He is in the room."], "একটি কলম বিভিন্ন জায়গায় রেখে জিজ্ঞেস করুন: Where is the pen?", [["The fan is hanging ___ our heads.", "above", "under", "in", "into"], ["Fish live ___ water.", "in", "on", "at", "of"], ["School starts ___ 10 o'clock.", "at", "in", "on", "of"]]], ["My School", "ছোট অনুচ্ছেদ লেখা", "প্রথমে নাম ও অবস্থান, তারপর বর্ণনা, শেষে নিজের অনুভূতি লিখতে হয়।", ["My school is in our village. It has a big playground.", "Our teachers are kind. They teach us with care.", "I love my school very much."], "নমুনা দেখে প্রত্যেকে নিজের স্কুল নিয়ে ৫টি বাক্য লিখবে।", [["Which sentence is correct?", "My school is big.", "My school are big.", "My school big is.", "My school am big."], ["Our teachers ___ kind.", "are", "is", "am", "be"], ["A paragraph should talk about:", "one topic", "many unrelated topics", "no topic", "only names"]]]];
 const app=document.getElementById('app'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -55,8 +63,6 @@ const show=(...n)=>{app.replaceChildren(...n);scrollTo(0,0)};
 const card=(h,c)=>box('lesson',[el('h2',h),c]);
 let L=[],saved=true;try{L=JSON.parse(localStorage.getItem('p1')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('p1',JSON.stringify(L));saved=true}catch(e){saved=false}};
-function home(){show(el('h1','ক্লাস ৬ সহকারী'),el('p','ইংরেজি পড়ানোর সঙ্গী'),
- box('col',[el('button','ইংরেজি ১ম পত্র','main',first),el('button','ইংরেজি ২য় পত্র','main',second)]))}
 function first(){show(el('h1','১ম পত্র'),el('p',L.length?'পাঠ বেছে নিন':'এখনো কোনো পাঠ নেই। বইয়ের সূচিপত্র দেখে পাঠ যোগ করুন।'),
  ...(saved?[]:[el('p','এই ডিভাইসে সংরক্ষণ করা যায়নি।')]),
  box('col',L.map((x,k)=>el('button',bn(k+1)+'. '+x.t,'topic',()=>lesson(k)))),
@@ -79,6 +85,80 @@ function quiz(k,i,score){const qs=T[k][5];
   [...list.children].forEach(b=>{b.disabled=true;if(b.textContent===right)b.classList.add('ok')});if(!ok)ev.target.classList.add('no');
   note.textContent=ok?'সঠিক হয়েছে!':'সঠিক উত্তর: '+right;next.hidden=false})));
  show(el('p',T[k][0]+' · প্রশ্ন '+bn(i+1)+'/'+bn(qs.length)),el('p',q,'q'),list,note,next,el('button','পড়ায় ফিরে যান','main',()=>topic(k)))}
+const nav=document.getElementById('nav');
+let D={s:[],a:{},m:[],r:{},n:[]};try{Object.assign(D,JSON.parse(localStorage.getItem('c6')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('c6',JSON.stringify(D))}catch(e){alert('এই ডিভাইসে সংরক্ষণ করা যায়নি।')}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const inp=(ph,val,type)=>{const i=el('input');i.placeholder=ph;i.type=type||'text';i.value=val??'';return i};
+const sorted=()=>[...D.s].sort((a,b)=>en(a.r).localeCompare(en(b.r),undefined,{numeric:true}));
+const none=()=>[el('p','আগে শিক্ষার্থী যোগ করুন।'),el('button','+ শিক্ষার্থী যোগ করুন','main',()=>studentForm())];
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+
+function home(){const t=(i,l,f)=>{const b=el('button',null,'tile',f);b.append(el('span',i),el('small',l));return b};
+ const p=D.a[today()]||{},here=D.s.filter(x=>p[x.id]).length;
+ const head=box('hero',[el('img'),box('',[el('h1','ক্লাস ৬ সহকারী'),el('p','পড়ানো ও ক্লাস পরিচালনার সঙ্গী')])]);
+ head.firstChild.src='icon2-192.png';head.firstChild.alt='';
+ show(head,box('lesson',[el('p','মোট শিক্ষার্থী: '+bn(D.s.length)),el('p','আজ উপস্থিত: '+(D.a[today()]?bn(here):'হাজিরা নেওয়া হয়নি'))]),
+ box('grid',[t('👨‍🎓','শিক্ষার্থী তালিকা',students),t('✅','হাজিরা',()=>attendance(today())),t('📊','পরীক্ষার ফলাফল',exams),
+ t('📖','ইংরেজি ১ম পত্র',first),t('✏️','ইংরেজি ২য় পত্র',second),t('🗓️','ক্লাস রুটিন',routine),t('📝','করণীয় ও নোট',notes),t('💾','ব্যাকআপ',backup)]))}
+
+function students(){const q=inp('নাম বা রোল দিয়ে খুঁজুন'),list=box('col',[]);
+ const draw=()=>list.replaceChildren(...sorted().filter(x=>(x.n+' '+en(x.r)).toLowerCase().includes(en(q.value).toLowerCase()))
+  .map(x=>el('button','রোল '+bn(x.r)+' · '+x.n,'topic',()=>student(x))));q.oninput=draw;draw();
+ show(el('h1','শিক্ষার্থী তালিকা'),el('p','মোট '+bn(D.s.length)+' জন'),q,list,el('button','+ শিক্ষার্থী যোগ করুন','main',()=>studentForm()))}
+function student(x){const kids=[el('h1',x.n),el('p','রোল: '+bn(x.r)),el('p','অভিভাবকের ফোন: '+(x.p||'দেওয়া হয়নি'))];
+ const days=Object.values(D.a).filter(d=>x.id in d);kids.push(el('p','উপস্থিতি: '+bn(days.filter(d=>d[x.id]).length)+'/'+bn(days.length)+' দিন'));
+ if(x.p){const a=el('a','📞 ফোন করুন','call');a.href='tel:'+en(x.p);kids.push(a)}
+ show(...kids,el('button','সম্পাদনা','main',()=>studentForm(x)),el('button','মুছে ফেলুন','main',()=>{if(!confirm(x.n+' — মুছে ফেলবেন?'))return;
+  D.s=D.s.filter(y=>y!==x);Object.values(D.a).forEach(d=>delete d[x.id]);D.m.forEach(m=>delete m.v[x.id]);keep();students()}),el('button','ফিরে যান','main',students))}
+function studentForm(x){const r=inp('রোল',x&&x.r),n=inp('নাম',x&&x.n),p=inp('অভিভাবকের ফোন (ঐচ্ছিক)',x&&x.p,'tel');r.inputMode='numeric';
+ show(el('h1',x?'তথ্য সম্পাদনা':'নতুন শিক্ষার্থী'),r,n,p,el('button','সংরক্ষণ করুন','main',()=>{
+  if(!r.value.trim())return r.focus();if(!n.value.trim())return n.focus();
+  if(D.s.some(y=>y!==x&&en(y.r)===en(r.value.trim())))return alert('এই রোল আগে থেকেই আছে।');
+  const v={r:r.value.trim(),n:n.value.trim(),p:p.value.trim()};x?Object.assign(x,v):D.s.push({id:uid(),...v});keep();students()}),el('button','বাতিল','main',students))}
+
+function attendance(date){const d=inp('',date,'date');d.onchange=()=>d.value&&attendance(d.value);
+ if(!D.s.length)return show(el('h1','হাজিরা'),...none());
+ const m={...(D.a[date]||{})},info=el('p','');const count=()=>info.textContent='উপস্থিত '+bn(D.s.filter(x=>m[x.id]).length)+' / '+bn(D.s.length)+(D.a[date]?'':' (সেভ হয়নি)');
+ const rows=sorted().map(x=>{m[x.id]=!!m[x.id];const b=el('button','','opt');const paint=()=>{b.textContent=(m[x.id]?'✅ ':'⬜ ')+bn(x.r)+' · '+x.n;b.className='opt'+(m[x.id]?' ok':'')};
+  b.onclick=()=>{m[x.id]=!m[x.id];paint();count()};paint();return b});count();
+ show(el('h1','হাজিরা'),d,el('p','উপস্থিত থাকলে নামে চাপুন, তারপর সেভ করুন।'),info,box('col',rows),
+  el('button','হাজিরা সেভ করুন','main',()=>{D.a[date]=m;keep();count();alert('হাজিরা সেভ হয়েছে।')}))}
+
+function exams(){const n=inp('পরীক্ষার নাম, যেমন: প্রথম সাময়িক'),f=inp('পূর্ণমান','100');f.inputMode='numeric';
+ show(el('h1','পরীক্ষার ফলাফল'),box('col',D.m.map(m=>el('button',m.name+' ('+bn(m.full)+')','topic',()=>marks(m)))),el('h2','নতুন পরীক্ষা'),n,f,
+  el('button','যোগ করুন','main',()=>{const full=Number(en(f.value));if(!n.value.trim())return n.focus();if(!(full>0))return f.focus();
+   const m={id:uid(),name:n.value.trim(),full,v:{}};D.m.push(m);keep();marks(m)}))}
+function marks(m){if(!D.s.length)return show(el('h1',m.name),...none());
+ const list=sorted().map(x=>{const i=inp('নম্বর',m.v[x.id]);i.inputMode='decimal';return [x,i]});
+ const save=()=>{const v={};for(const [x,i] of list){if(!i.value.trim())continue;const k=Number(en(i.value));
+   if(!(k>=0&&k<=m.full)){i.focus();alert(x.n+': ০ থেকে '+bn(m.full)+' এর মধ্যে নম্বর দিন।');return false}v[x.id]=k}m.v=v;keep();return true};
+ show(el('h1',m.name),el('p','পূর্ণমান '+bn(m.full)),...list.map(([x,i])=>box('',[el('label',bn(x.r)+' · '+x.n),i])),
+  el('button','সেভ করে মেধাক্রম দেখুন','main',()=>save()&&merit(m)),
+  el('button','পরীক্ষা মুছুন','main',()=>{if(confirm('পরীক্ষাটি মুছবেন?')){D.m=D.m.filter(y=>y!==m);keep();exams()}}))}
+function merit(m){const r=D.s.filter(x=>x.id in m.v).sort((a,b)=>m.v[b.id]-m.v[a.id]);
+ show(el('h1','মেধাক্রম'),el('p',m.name),...r.map(x=>box('lesson',[el('p',bn(r.findIndex(y=>m.v[y.id]===m.v[x.id])+1)+'. '+x.n+' (রোল '+bn(x.r)+') — '+bn(m.v[x.id])+'/'+bn(m.full))])),
+  ...(r.length?[]:[el('p','এখনো কোনো নম্বর দেওয়া হয়নি।')]),el('button','নম্বর সম্পাদনা','main',()=>marks(m)),el('button','সব পরীক্ষা','main',exams))}
+
+function routine(){const days=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার'];
+ const f=days.map(d=>{const t=el('textarea');t.rows=3;t.value=D.r[d]||'';t.placeholder='সময় ও বিষয়';return [d,t]});
+ show(el('h1','ক্লাস রুটিন'),...f.map(([d,t])=>box('',[el('h2',d),t])),el('button','রুটিন সেভ করুন','main',()=>{f.forEach(([d,t])=>D.r[d]=t.value);keep();alert('রুটিন সেভ হয়েছে।')}))}
+
+function notes(){const i=inp('নতুন কাজ বা নোট');
+ show(el('h1','করণীয় ও নোট'),i,el('button','যোগ করুন','main',()=>{if(!i.value.trim())return i.focus();D.n.unshift({t:i.value.trim(),d:false});keep();notes()}),
+  box('col',D.n.map(x=>box('noterow',[el('button',(x.d?'✅ ':'⬜ ')+x.t,'opt note',()=>{x.d=!x.d;keep();notes()}),el('button','🗑️','',()=>{if(confirm('মুছবেন?')){D.n=D.n.filter(y=>y!==x);keep();notes()}})]))))}
+
+function backup(){const file=inp('','', 'file');file.accept='.json,application/json';
+ file.onchange=async()=>{try{const b=JSON.parse(await file.files[0].text()),c=b.c6;
+   if(!c||!Array.isArray(c.s)||!Array.isArray(c.m)||!Array.isArray(c.n)||!Array.isArray(b.p1)||!c.a||!c.r)throw 0;
+   if(!confirm('এখনকার সব তথ্য বদলে ব্যাকআপের তথ্য বসবে। চালিয়ে যাবেন?'))return;D=c;L=b.p1;keep();save();alert('তথ্য ফিরিয়ে আনা হয়েছে।');home()}
+  catch(e){alert('ফাইলটি সঠিক ব্যাকআপ নয়।')}};
+ show(el('h1','ব্যাকআপ'),el('p','সব তথ্য শুধু এই ফোনেই থাকে। মাঝে মাঝে ব্যাকআপ ফাইল ডাউনলোড করে রাখুন।'),
+  el('button','ব্যাকআপ ডাউনলোড','main',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({c6:D,p1:L})],{type:'application/json'}));a.download='class6-backup-'+today()+'.json';a.click()}),
+  el('h2','ব্যাকআপ থেকে ফিরিয়ে আনুন'),file)}
+
+[['🏠','হোম',home],['👨‍🎓','শিক্ষার্থী',students],['✅','হাজিরা',()=>attendance(today())],['📊','ফলাফল',exams]].forEach(([i,l,f])=>{const b=el('button',null,'',f);b.append(el('span',i),el('small',l));nav.append(b)});
 home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
